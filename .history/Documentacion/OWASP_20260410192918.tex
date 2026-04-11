@@ -1,0 +1,338 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Practica 8: OWASP - Cryptographic Failures},
+  pdfauthor={Abril Minerva Estrada Montano}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{gray!70!black},
+  stringstyle=\color{green!40!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray!80!black},
+  stepnumber=1,
+  numbersep=8pt,
+  tabsize=2,
+  showstringspaces=false,
+  frame=single,
+  breaklines=true
+}
+
+\newcommand{\logos}[2]{
+  \begin{minipage}{0.45\textwidth}
+    \begin{flushleft}
+      \includegraphics[height=3cm]{#1}
+    \end{flushleft}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \begin{flushright}
+      \includegraphics[height=3cm]{#2}
+    \end{flushright}
+  \end{minipage}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+
+  \logos{img/logo_instituto.png}{img/logo_universidad.png}
+
+  \vspace*{1.5cm}
+
+  {\scshape\LARGE Universidad Nacional Autonoma de Mexico \par}
+  \vspace{0.4cm}
+  {\scshape\Large Instituto de Investigaciones en Matematicas Aplicadas y en Sistemas (IIMAS)\par}
+  \vspace{0.6cm}
+  {\large \textbf{Desarrollo de Aplicaciones Web Desacopladas} \par}
+
+  \vfill
+
+  \rule{\linewidth}{0.4pt}
+  \vspace*{0.1cm}
+  {\Huge \bfseries Practica 8: OWASP \par}
+  \vspace*{0.1cm}
+  \rule{\linewidth}{0.4pt}
+
+  \vspace{0.9cm}
+  {\Large \textbf{Implementacion de Cryptographic Failures (OWASP Top 10)}\par}
+
+  \vfill
+
+  {\large
+  Abril Minerva Estrada Montano\\[0.8cm]
+  \textbf{Licenciatura en Ciencia de Datos}\\[0.15cm]
+  \textbf{Profesor:} Israel Sandoval\\[0.2cm]
+  }
+
+  \vfill
+
+  {\large 10 de abril de 2026\par}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Resumen Ejecutivo}
+Este documento explica, de forma sencilla y completa, como ejecutar y entender la aplicacion \textbf{OWASP} enfocada en \textbf{Cryptographic Failures} (OWASP Top 10).
+
+La practica implementa una demostracion en frontend con Angular para mostrar:
+\begin{itemize}[leftmargin=1.2cm]
+  \item el riesgo de manejar datos sensibles en texto plano,
+  \item una mitigacion basica usando criptografia moderna,
+  \item una guia para que cualquier persona pueda correr el proyecto desde cero.
+\end{itemize}
+
+\section{Repositorio y Alcance}
+\subsection{Repositorio oficial}
+\begin{itemize}[leftmargin=1.2cm]
+  \item URL: \url{https://github.com/xaprilapril/OWASP}
+\end{itemize}
+
+\subsection{Que contiene esta practica}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Aplicacion Angular llamada \texttt{owasp}.
+  \item Demo de cifrado/descifrado con Web Crypto API.
+  \item Esta documentacion en LaTeX.
+\end{itemize}
+
+\subsection{Que NO pretende cubrir}
+\begin{itemize}[leftmargin=1.2cm]
+  \item No reemplaza una arquitectura de seguridad de produccion.
+  \item No gestiona claves con HSM/KMS ni backend seguro.
+\end{itemize}
+
+\section{Objetivo de Seguridad: OWASP Cryptographic Failures}
+\subsection{Problema}
+Una \textit{Cryptographic Failure} ocurre cuando una aplicacion:
+\begin{itemize}[leftmargin=1.2cm]
+  \item guarda o transmite datos sensibles en claro,
+  \item usa algoritmos inseguros o mal configurados,
+  \item reutiliza parametros criptograficos de forma peligrosa.
+\end{itemize}
+
+\subsection{Mitigacion implementada en la app}
+La demo aplica tres ideas clave:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Derivacion de clave con \texttt{PBKDF2 + SHA-256 + salt aleatorio}.
+  \item Cifrado autenticado con \texttt{AES-GCM}.
+  \item Uso de \texttt{IV} aleatorio por operacion.
+\end{enumerate}
+
+\section{Tecnologias Utilizadas}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Angular 21.
+  \item TypeScript.
+  \item Web Crypto API (nativa del navegador).
+  \item Node.js + npm para ejecucion local.
+\end{itemize}
+
+\section{Requisitos Previos}
+Para correr la app sin problemas:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Git instalado.
+  \item Node.js 20+ recomendado (tambien funciona con Node.js 22).
+  \item npm (incluido con Node.js).
+  \item Puerto \texttt{4200} libre (o usar otro puerto).
+\end{itemize}
+
+\section{Guia Completa de Ejecucion (Paso a Paso)}
+\subsection{1) Clonar el repositorio}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/xaprilapril/OWASP.git
+\end{lstlisting}
+
+\subsection{2) Entrar al proyecto Angular}
+\begin{lstlisting}[language=bash]
+cd OWASP/owasp
+\end{lstlisting}
+
+\subsection{3) Instalar dependencias}
+\begin{lstlisting}[language=bash]
+npm install
+\end{lstlisting}
+
+\subsection{4) Ejecutar en modo desarrollo}
+\begin{lstlisting}[language=bash]
+npm start
+\end{lstlisting}
+
+\subsection{5) Abrir en navegador}
+\begin{lstlisting}
+http://localhost:4200
+\end{lstlisting}
+
+\subsection{6) Build de verificacion}
+\begin{lstlisting}[language=bash]
+npm run build
+\end{lstlisting}
+
+\subsection{7) Build limpio (opcional)}
+\begin{lstlisting}[language=bash]
+# Windows PowerShell
+if (Test-Path "dist") { Remove-Item -Recurse -Force "dist" }
+npm run build
+\end{lstlisting}
+
+\section{Como Probar la Demo de Seguridad}
+\subsection{Flujo funcional}
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Escribe un dato sensible de ejemplo en el \texttt{textarea}.
+  \item Escribe una frase secreta.
+  \item Pulsa \textbf{Cifrar}.
+  \item Observa que aparecen \texttt{ciphertext}, \texttt{salt} e \texttt{iv} en Base64.
+  \item Pulsa \textbf{Descifrar} con la misma frase y valida que recupera el texto original.
+\end{enumerate}
+
+\subsection{Prueba negativa recomendada}
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Cifra con una frase correcta.
+  \item Cambia la frase por una incorrecta.
+  \item Pulsa \textbf{Descifrar}.
+  \item Debe mostrarse error controlado (no debe recuperar el texto).
+\end{enumerate}
+
+\section{Evidencias (Screenshots de la App)}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{img/app_inicio.png}
+  \caption{Vista principal de la aplicacion OWASP en escritorio.}
+  \label{fig:app-escritorio}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{img/app_mobile.png}
+  \caption{Vista de la aplicacion en resolucion movil.}
+  \label{fig:app-mobile}
+\end{figure}
+
+\section{Explicacion Tecnica Sencilla del Codigo}
+\subsection{Ubicacion de archivos}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \texttt{owasp/src/app/app.ts}: logica criptografica.
+  \item \texttt{owasp/src/app/app.html}: interfaz de usuario.
+  \item \texttt{owasp/src/app/app.css}: estilos de la demo.
+\end{itemize}
+
+\subsection{Logica principal}
+La implementacion sigue este flujo:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Recibe texto y frase secreta.
+  \item Genera \texttt{salt} e \texttt{iv} aleatorios.
+  \item Deriva una clave con PBKDF2.
+  \item Cifra con AES-GCM.
+  \item Convierte resultados a Base64 para mostrarlos.
+\end{enumerate}
+
+\subsection{Fragmento representativo (resumen)}
+\begin{lstlisting}
+const salt = crypto.getRandomValues(new Uint8Array(16));
+const iv = crypto.getRandomValues(new Uint8Array(12));
+
+const keyMaterial = await crypto.subtle.importKey(
+  'raw',
+  new TextEncoder().encode(passphrase),
+  'PBKDF2',
+  false,
+  ['deriveKey']
+);
+
+const key = await crypto.subtle.deriveKey(
+  {
+    name: 'PBKDF2',
+    salt,
+    iterations: 100000,
+    hash: 'SHA-256'
+  },
+  keyMaterial,
+  { name: 'AES-GCM', length: 256 },
+  false,
+  ['encrypt', 'decrypt']
+);
+\end{lstlisting}
+
+\section{Relacion Directa con OWASP Top 10}
+\begin{table}[H]
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.62\textwidth}}
+\toprule
+\textbf{Riesgo OWASP} & \textbf{Como lo aborda esta practica} \\
+\midrule
+Datos sensibles en claro & Se cifra el texto antes de tratarlo como dato protegido. \\
+\addlinespace
+Clave debil o uso directo de password & Se deriva clave con PBKDF2 + salt. \\
+\addlinespace
+Falta de integridad de cifrado & AES-GCM valida integridad y autenticidad del contenido cifrado. \\
+\addlinespace
+Reuso inseguro de parametros & Se usa IV aleatorio para cada operacion de cifrado. \\
+\bottomrule
+\end{tabular}
+\caption{Mapa de mitigaciones de la practica frente a Cryptographic Failures.}
+\end{table}
+
+\section{Troubleshooting (Solucion de Problemas)}
+\subsection{Error: puerto 4200 ocupado}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Solucion rapida: correr en otro puerto.
+\end{itemize}
+\begin{lstlisting}[language=bash]
+npm start -- --port 4300
+\end{lstlisting}
+
+\subsection{Error: node\_modules corrupto o dependencias incompletas}
+\begin{lstlisting}[language=bash]
+# Windows PowerShell
+if (Test-Path "node_modules") { Remove-Item -Recurse -Force "node_modules" }
+if (Test-Path "package-lock.json") { Remove-Item -Force "package-lock.json" }
+npm install
+\end{lstlisting}
+
+\subsection{Error: comando npm no reconocido}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Verificar instalacion de Node.js.
+  \item Cerrar y abrir terminal para refrescar PATH.
+\end{itemize}
+
+\section{Conclusiones}
+La practica demuestra de forma concreta y facil de replicar como reducir riesgos de \textbf{Cryptographic Failures}:
+\begin{itemize}[leftmargin=1.2cm]
+  \item se evita el manejo de datos sensibles en texto plano,
+  \item se aplica cifrado moderno (AES-GCM),
+  \item se usa derivacion de clave robusta (PBKDF2 + salt),
+  \item se documenta un proceso claro para ejecutar y validar la app.
+\end{itemize}
+
+Con esto, cualquier lector puede clonar, ejecutar y entender la logica de seguridad implementada.
+
+\section*{Anexo A: Comandos Minimos para Correr la App}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/xaprilapril/OWASP.git
+cd OWASP/owasp
+npm install
+npm start
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,21 @@
+<main class="contenedor">
+  <h1>{{ title }}</h1>
+  <p>Este ejemplo tiene un contador para practicar eventos y variables en Angular.</p>
+
+  <section class="contador">
+    <p>Valor actual: <strong>{{ contador }}</strong></p>
+    <div class="acciones">
+      <button (click)="incrementar()">Sumar +1</button>
+      <button type="button" class="secundario" (click)="reiniciar()">Reiniciar</button>
+    </div>
+  </section>
+
+  <section class="pasos">
+    <h2>Que practicar ahora</h2>
+    <ol>
+      <li>Cambia el texto del titulo en app.ts.</li>
+      <li>Agrega un boton que reste 1 al contador.</li>
+      <li>Crea una variable "nombre" y muestrala en pantalla.</li>
+    </ol>
+  </section>
+</main>

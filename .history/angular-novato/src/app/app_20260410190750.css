@@ -1,0 +1,54 @@
+.contenedor {
+	max-width: 700px;
+	margin: 40px auto;
+	padding: 24px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+	font-family: Arial, sans-serif;
+}
+
+h1 {
+	margin-top: 0;
+	color: #0f172a;
+}
+
+h2 {
+	margin-bottom: 8px;
+	color: #1e293b;
+}
+
+.contador {
+	margin: 20px 0;
+}
+
+.acciones {
+	display: flex;
+	gap: 10px;
+}
+
+button {
+	border: none;
+	border-radius: 8px;
+	padding: 10px 14px;
+	background: #2563eb;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #1d4ed8;
+}
+
+button.secundario {
+	background: #475569;
+}
+
+button.secundario:hover {
+	background: #334155;
+}
+
+.pasos ol {
+	padding-left: 20px;
+}

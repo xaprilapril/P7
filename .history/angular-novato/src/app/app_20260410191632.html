@@ -1,0 +1,36 @@
+<main class="contenedor">
+  <h1>{{ title }}</h1>
+  <p>
+    Esta app muestra una mitigacion simple de Cryptographic Failures:
+    no dejar datos sensibles en texto plano.
+  </p>
+
+  <section class="owasp">
+    <h2>OWASP Top 10: Cryptographic Failures (demo simple)</h2>
+    <p>
+      No guardes datos sensibles en texto plano. En esta demo se cifra el texto con AES-GCM
+      y una clave derivada de una frase secreta con PBKDF2.
+    </p>
+
+    <label for="textoPlano">Dato sensible (ejemplo)</label>
+    <textarea id="textoPlano" rows="3" [(ngModel)]="textoPlano"></textarea>
+
+    <label for="fraseSecreta">Frase secreta</label>
+    <input id="fraseSecreta" type="password" [(ngModel)]="fraseSecreta" />
+
+    <div class="acciones">
+      <button type="button" (click)="cifrarTexto()">Cifrar</button>
+      <button type="button" class="secundario" (click)="descifrarTexto()">Descifrar</button>
+    </div>
+
+    <p class="estado">{{ estadoCrypto }}</p>
+
+    <div class="resultado">
+      <p><strong>Texto plano (inseguro):</strong> {{ textoPlano }}</p>
+      <p><strong>Ciphertext (Base64):</strong> {{ resultadoCifrado.ciphertextB64 || '-' }}</p>
+      <p><strong>Salt (Base64):</strong> {{ resultadoCifrado.saltB64 || '-' }}</p>
+      <p><strong>IV (Base64):</strong> {{ resultadoCifrado.ivB64 || '-' }}</p>
+      <p><strong>Texto descifrado:</strong> {{ textoDescifrado || '-' }}</p>
+    </div>
+  </section>
+</main>
